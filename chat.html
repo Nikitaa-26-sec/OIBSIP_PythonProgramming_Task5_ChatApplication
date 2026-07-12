@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Chat</title>
+  <link rel="stylesheet" href="{{ request.url_for('static', path='css/style.css') }}">
+</head>
+<body data-username="{{ username }}" data-color="{{ color }}">
+  <div id="toast-stack"></div>
+
+  <div class="chat-shell">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand"><span class="dot"></span> Nova Chat</div>
+        <div class="me">
+          <div class="avatar" style="background: {{ color }};">{{ username[0]|upper }}</div>
+          <div>
+            <div class="me-name">{{ username }}</div>
+            <div class="me-sub">Online</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-list">
+        <div class="room-list-title">Rooms</div>
+        <div id="room-list"></div>
+      </div>
+
+      <div class="new-room-row">
+        <form id="new-room-form">
+          <input type="text" id="new-room-name" placeholder="New room name" maxlength="40" required>
+          <button type="submit">+</button>
+        </form>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="{{ request.url_for('logout') }}" class="btn secondary">Log out</a>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <div class="chat-header">
+        <div>
+          <div class="room-title" id="room-title"># General</div>
+          <div class="room-sub" id="typing-indicator"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span id="connection-status">connecting…</span>
+          <button class="icon-btn" id="notif-btn" title="Enable desktop notifications">🔔</button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="composer">
+        <div class="emoji-panel" id="emoji-panel"></div>
+        <div class="composer-row">
+          <button class="icon-btn" id="emoji-btn" title="Emoji" type="button">😀</button>
+          <button class="icon-btn" id="attach-btn" title="Share image/video" type="button">📎</button>
+          <input type="file" id="file-input" accept="image/*,video/*" hidden>
+          <textarea id="message-input" rows="1" placeholder="Message #General"></textarea>
+          <button class="send-btn" id="send-btn" disabled>Send</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ request.url_for('static', path='js/chat.js') }}"></script>
+</body>
+</html>

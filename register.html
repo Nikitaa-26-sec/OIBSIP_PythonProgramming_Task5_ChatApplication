@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Chat — Create account</title>
+  <link rel="stylesheet" href="{{ request.url_for('static', path='css/style.css') }}">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo"><span class="dot"></span></div>
+      <div class="auth-title">Nova Chat</div>
+      <div class="auth-subtitle">Create an account to get started</div>
+
+      {% for f in flashes %}
+        <div class="flash {{ f.category }}">{{ f.message }}</div>
+      {% endfor %}
+
+      <form method="POST" action="{{ request.url_for('register_submit') }}">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required autofocus minlength="3" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required minlength="6" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input type="password" id="confirm" name="confirm" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn">Create account</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="{{ request.url_for('login_page') }}">Log in</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
